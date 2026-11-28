@@ -1,8 +1,16 @@
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: #070b14;
+  color: #f8fafc;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
 /* ---------- Layout geral ---------- */
 .app {
-  max-width: 760px;
+  max-width: 780px;
   margin: 0 auto;
-  padding: 20px 16px 40px;
+  padding: 28px 18px 48px;
 }
 
 .cabecalho {
@@ -10,55 +18,122 @@
   justify-content: space-between;
   align-items: center;
   gap: 12px;
-  padding: 18px 22px;
-  margin-bottom: 20px;
-  border-radius: 16px;
-  color: #fff;
-  background: #333333;
-  box-shadow: var(--sombra);
+  padding: 20px 26px;
+  margin-bottom: 24px;
+  border-radius: 22px;
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-top: 1px solid rgba(255, 255, 255, 0.22);
 }
 
 .cabecalho h1 {
   margin: 0;
-  font-size: 1.4rem;
-}
-
-.cabecalho h1::before {
-  content: " ";
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
 }
 
 .cabecalho button {
-  background: rgba(255, 255, 255, 0.18);
-  border-color: rgba(255, 255, 255, 0.35);
-}
+  padding: 9px 16px;
+  border-radius: 12px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #cbd5e1;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
 
+}
 .cabecalho button:hover:not(:disabled) {
   background: rgba(255, 255, 255, 0.3);
 }
 
 .regiao {
-  background: #fff;
-  border: 1px solid var(--borda);
-  border-radius: 16px;
-  padding: 22px;
-  margin-bottom: 20px;
-  box-shadow: var(--sombra);
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-top: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 24px;
+  padding: 26px 28px;
+  margin-bottom: 24px;
 }
 
 .regiao h2 {
-  margin: 0 0 16px;
-  font-size: 1.15rem;
+  margin: 0 0 18px;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: -0.02em;
+}
+.regiao > p {
+  color: #94a3b8;
+  font-size: 0.94rem;
+  line-height: 1.5;
+  margin: 0 0 18px;
+}
+.regiao > button {
+  padding: 12px 18px;
+  border-radius: 14px;
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: #06281e;
+  background: #34d399;
+  
 }
 
-/* ---------- Formulário (2 colunas) ---------- */
+
 .regiao form {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px 16px;
+  gap: 16px 18px;
 }
 
 .regiao form p {
   margin: 0;
+}
+
+.regiao form label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #cbd5e1;
+  transition: color 0.2s ease;
+}
+
+.regiao form label:focus-within {
+  color: #34d399;
+}
+
+/* Estiliza todos os inputs e selects dentro do painel igual aos do Login */
+.regiao input,
+.regiao select,
+.busca input {
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: 7px;
+  padding: 12px 15px;
+  font-size: 0.95rem;
+  color: #ffffff;
+  background: rgba(2, 6, 23, 0.65);
+  border: 1.5px solid rgba(148, 163, 184, 0.2);
+  border-radius: 14px;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.regiao input:focus,
+.regiao select:focus,
+.busca input:focus {
+  outline: none;
+  border-color: #34d399;
+  background: rgba(2, 6, 23, 0.9);
+}
+
+/* Cor das opções dentro do <select> no tema escuro */
+.regiao select option {
+  background: #0f172a;
+  color: #ffffff;
 }
 
 .regiao form > p:first-child,
@@ -69,11 +144,36 @@
 }
 
 .regiao form .erro {
-  background: var(--despesa-fundo);
-  border: 1px solid #cccccc;
-  border-radius: 10px;
-  padding: 10px 12px;
-  font-size: 0.9rem;
+  padding: 12px 14px;
+  border-radius: 12px;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: #fca5a5;
+  background: rgba(239, 68, 68, 0.14);
+  border: 1px solid rgba(239, 68, 68, 0.35);
+}
+
+/* Cor das opções dentro do <select> no tema escuro */
+.regiao select option {
+  background: #0f172a;
+  color: #ffffff;
+}
+
+.regiao form > p:first-child,
+.regiao form > p:nth-child(6),
+.regiao form > .erro,
+.regiao form > .acoes {
+  grid-column: 1 / -1;
+}
+
+.regiao form .erro {
+  padding: 12px 14px;
+  border-radius: 12px;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: #fca5a5;
+  background: rgba(239, 68, 68, 0.14);
+  border: 1px solid rgba(239, 68, 68, 0.35);
 }
 
 /* ---------- Botões ---------- */
@@ -81,23 +181,20 @@
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
+  margin-top: 4px;
 }
 
-.acoes button + button {
-  background: #fff;
-  color: var(--texto);
-  border-color: #cbd5e1;
+.acoes button {
+  padding: 12px 20px;
+  border-radius: 14px;
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: #06281e;
+  background: #34d399;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
 }
-
-.acoes button + button:hover:not(:disabled) {
-  background: #f1f5f9;
-}
-
-/* ---------- Busca ---------- */
-.busca {
-  margin: 0 0 16px;
-}
-
 /* ---------- Lista e cartões ---------- */
 .lista {
   list-style: none;
