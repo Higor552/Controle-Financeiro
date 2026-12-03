@@ -4,7 +4,7 @@ async function inserir(lancamento) {
   const documento = { ...lancamento };
   await obterBanco().collection('lancamentos').insertOne(documento);
 
-  return lancamento;
+  return documento;
 }
 
 async function buscarTodas(usuarioId) {
