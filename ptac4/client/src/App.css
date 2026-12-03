@@ -6,7 +6,7 @@ body {
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 }
 
-/* ---------- Layout geral ---------- */
+
 .app {
   max-width: 780px;
   margin: 0 auto;
@@ -106,7 +106,6 @@ body {
   color: #34d399;
 }
 
-/* Estiliza todos os inputs e selects dentro do painel igual aos do Login */
 .regiao input,
 .regiao select,
 .busca input {
@@ -130,7 +129,6 @@ body {
   background: rgba(2, 6, 23, 0.9);
 }
 
-/* Cor das opções dentro do <select> no tema escuro */
 .regiao select option {
   background: #0f172a;
   color: #ffffff;
@@ -153,7 +151,6 @@ body {
   border: 1px solid rgba(239, 68, 68, 0.35);
 }
 
-/* Cor das opções dentro do <select> no tema escuro */
 .regiao select option {
   background: #0f172a;
   color: #ffffff;
@@ -176,7 +173,6 @@ body {
   border: 1px solid rgba(239, 68, 68, 0.35);
 }
 
-/* ---------- Botões ---------- */
 .acoes {
   display: flex;
   flex-wrap: wrap;
@@ -195,7 +191,6 @@ body {
   cursor: pointer;
   transition: all 0.2s ease;
 }
-/* ---------- Lista e cartões ---------- */
 .lista {
   list-style: none;
   padding: 0;
@@ -236,6 +231,7 @@ body {
 .cartao h3 {
   margin: 0;
   font-size: 1.05rem;
+  color:rgba(2, 6, 23, 0.9);
 }
 
 .cartao .valor {
@@ -310,7 +306,6 @@ body {
   background: var(--despesa-fundo);
 }
 
-/* ---------- Estados (carregando, vazio, erro) ---------- */
 .estado {
   text-align: center;
   color: var(--suave);
@@ -329,7 +324,6 @@ body {
   color: var(--despesa);
 }
 
-/* ---------- Tela de login ---------- */
 .login {
 
   position: relative;
@@ -426,7 +420,6 @@ body {
 
 
 
-/* Alerta de Erro translúcido */
 .login .erro {
   margin: 0;
   padding: 12px 14px;
@@ -439,7 +432,6 @@ body {
   
 }
 
-/* Botão de alternar modo (Login / Cadastro) */
 .botao-link {
   width: 100%;
   margin-top: 20px;
@@ -456,7 +448,6 @@ body {
 
 
 
-/* ---------- Celular ---------- */
 @media (max-width: 560px) {
   .login {
     padding: 16px;
@@ -484,7 +475,6 @@ body {
     gap: 2px;
   }
 }
-/* ===== Visual simplificado (para remover, apague daqui até o fim) ===== */
 *, *::before, *::after {
   box-shadow: none !important;
   text-shadow: none !important;
@@ -494,7 +484,6 @@ body {
   animation: none !important;
 }
 
-/* ===== Visual minimo (para remover, apague daqui ate o fim) ===== */
 body, button, input, select, textarea {
   font-family: Arial, Helvetica, sans-serif !important;
 }
